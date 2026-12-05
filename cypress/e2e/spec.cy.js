@@ -36,4 +36,12 @@ describe("Calculator", () => {
     cy.get('[data-cy="btn-equals"]').click();
     cy.get('[data-cy="display"]').should("have.value", "5");
   });
+
+  it("Scientific notation (E): 5 E 3 = 5000", () => {
+    cy.get('[data-cy="btn-5"]').click();
+    cy.get('[data-cy="btn-E"]').click();
+    cy.get('[data-cy="btn-3"]').click();
+    cy.get('[data-cy="btn-equals"]').click();
+    cy.get('[data-cy="display"]').should("have.value", "5000");
+  });
 });
