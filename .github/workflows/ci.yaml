@@ -19,5 +19,5 @@ jobs:
         with:
           build: npm run build
           start: npm start
-          wait-on: "http://127.0.0.1:3000"
+          wait-on: "tcp:127.0.0.1:3000"
           wait-on-timeout: 120
