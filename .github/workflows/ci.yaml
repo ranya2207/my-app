@@ -14,10 +14,13 @@ jobs:
         with:
           node-version: 20
 
-      - name: Cypress run
+      - name: Install dependencies and Cypress
         uses: cypress-io/github-action@v6
         with:
-          build: npm run build
-          start: npm start
-          wait-on: "tcp:127.0.0.1:3000"
-          wait-on-timeout: 120
+          runTests: false
+
+      - name: Build
+        run: npm run build
+
+      - name: Run E2E tests
+        run: npx --yes start-server-and-test "npm start" http://127.0.0.1:3000 "npx cypress run"
